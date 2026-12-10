@@ -544,7 +544,9 @@ export default function Page() {
                 ))}
               </ul>
               <a
-                href="#finder"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-espresso px-6 text-sm font-semibold text-ivory transition-transform duration-200 active:scale-95"
               >
                 Book your free consultation
