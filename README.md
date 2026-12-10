@@ -1,61 +1,40 @@
-# Belle Vie Esthetics
+# Belle Vie Esthetics — Demo Website
 
-Parisian boutique demo website for **Belle Vie Esthetics** (182 W Central St,
-Suite 203, Natick, MA 01760), built as a client preview for a B2B website sale.
-The studio is co-run by Andreia Miranda and Christiane Bertelli.
+A bespoke demo storefront for Belle Vie Esthetics, a Brazilian esthetics
+studio in Natick, MA, led by co-founders Andreia Miranda and Christiane
+Bertelli. Built from scratch as an editorial quiet-luxury atelier site.
 
-- Live demo: deploy this repo to Vercel (see below)
-- Stack: Next.js 16 + Tailwind CSS 4 + Framer Motion, static export
-- Booking: GlossGenius (https://belleviebyandreiamiranda.glossgenius.com/)
-- Phone: (508) 330-1303 (tel:+15083301303, sms:+15083301303)
-- Instagram: @bellevienatick (https://www.instagram.com/bellevienatick/)
+## Stack
 
-## Deploy to Vercel
-
-New Vercel project from this repo, branch `main`, team BOLA-WEB. Set the
-**Framework Preset to "Other"** (not Next.js) so Vercel runs `npm run build`
-and serves the static export from `out` — the same pattern as
-ivans-collision, color-matters-painting, and vienna-aesthetics. The Next.js
-preset fails on static exports with `NEXT_NO_ROUTES_MANIFEST`.
-`vercel.json` already pins the build command and output directory. No
-environment variables are needed.
+Next.js 16 (App Router, static export), React 19, Tailwind CSS 4,
+Framer Motion. No backend. Booking links out to the studio GlossGenius page.
 
 ## Sections
 
-1. Hero (badge, headline, dual CTAs, floating glass rating card)
-2. Trust strip (BBB A rating, free consultations, MetroWest towns, free parking)
-3. Signature Treatments (4 glass cards, expandable details)
-4. Interactive Treatment Finder (3-step wizard with matched recommendation)
-5. Client reviews (3 grounded testimonials)
-6. Visual Results Showcase (4-tab before/after drag slider, stock imagery)
-7. About Belle Vie (Andreia Miranda & Christiane Bertelli, treatment-room visual)
-8. Location & Contact (dark section, hours, Instagram, email placeholder)
-9. Footer
+1. Full-bleed editorial hero with booking actions
+2. Studio manifesto with typographic credibility rows (BBB A rating)
+3. Interactive spa treatment menu (5 underline-tab categories)
+4. Dark "Find Your Focus" concern switcher band
+5. Client notes carousel with BBB hallmark
+6. Visit the Natick studio footer (address, hours, phone, Instagram)
 
-## Photography
+## Build and deploy
 
-All images are licensed stock from Pexels, self-hosted in `public/images/`.
-They are stand-ins, not Belle Vie Esthetics' own photos.
+```bash
+npm install
+npm run build   # static export to out/
+```
 
-- `hero.jpg` — Pexels 3985333, Gustavo Fring (facial treatment)
-- `facial.jpg` — Pexels 5069493, Anna Shvets (clinical facial cream)
-- `glow.jpg` — Pexels 7446675, Gustavo Fring (glowing skin close-up)
-- `smooth.jpg` — Pexels, smooth radiant skin close portrait
-- `lymphatic.jpg` — Pexels 3865562, Elina Fairytale (gua sha facial massage)
-- `laser-smooth.jpg` — Pexels, smooth skin after IPL
-- `treatment-room.jpg` — Pexels 6899542, Max Vakhtbovych (salon treatment room)
+The linked Vercel project auto-deploys on push to `main`.
+Live: https://belle-vie-esthetics-jet.vercel.app
 
-## Notes for the real site
+## Notes
 
-- No portrait photos of Andreia or Christiane were supplied. The About section
-  uses a treatment-room image and a BV monogram badge instead of a stock photo
-  of a random person. Swap in real portraits when the business supplies them.
-- The results showcase uses stock photography and is labelled illustrative.
-  Swap in real studio photos (with consent) at launch.
-- The Treatment Finder is client-side only. Booking goes to GlossGenius.
-  Dual-specialist booking links (Christiane Bertelli also has a Vagaro listing
-  at the same address) can be added easily at launch; see the BOOKING_URL
-  notes in `app/page.tsx`, `components/Header.tsx`, and `components/Wizard.tsx`.
-- No verified email address exists yet. The Visit section shows a clearly
-  marked placeholder; unify it when the custom .com domain launches.
-- Every treatment on this site is non-invasive skin and body care.
+- Booking: https://belleviebyandreiamiranda.glossgenius.com/
+- Address: 182 W Central St, Suite 203, Natick, MA 01760
+- Phone: (508) 330-1303
+- Photography is licensed Pexels stand-in imagery until replaced with real
+  studio photos at launch. No stock person is presented as an owner.
+- The booking layer is built to add a second specialist link at launch
+  (see `lib/booking.ts`).
+- No injectables are offered or mentioned anywhere on the site.

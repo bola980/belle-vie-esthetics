@@ -1,100 +1,110 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MessageSquare, Phone } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { BOOKING_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/booking";
 
-/* Booking lives on GlossGenius. NOTE: dual-specialist booking links can
-   be added easily upon launch (Christiane Bertelli also has a Vagaro
-   listing at the same address); this constant is the single place to
-   extend the booking destinations. */
-const BOOKING_URL = "https://belleviebyandreiamiranda.glossgenius.com/";
+const NAV = [
+  { label: "Treatment Menu", href: "#menu" },
+  { label: "Find Your Focus", href: "#focus" },
+  { label: "Client Notes", href: "#notes" },
+  { label: "Visit", href: "#visit" },
+];
 
-/* Floating frosted-glass header. Gains a stronger blur and border once
-   the page scrolls. BV monogram, call and text icons, Book Now button. */
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled
-          ? "border-b border-line bg-ivory/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-ivory/40 backdrop-blur-md"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:h-[72px] sm:gap-3 sm:px-6">
-        <a
-          href="#top"
-          className="flex min-h-11 shrink-0 items-center gap-2"
-          aria-label="Belle Vie Esthetics, back to top"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-taupe-rose font-display text-[15px] font-semibold text-ivory shadow-[0_8px_20px_-8px_rgba(138,101,87,0.7)]">
-            BV
+    <header className="sticky top-0 z-50 border-b border-hairline bg-travertine/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
+        <a href="#top" className="leading-none" aria-label="Belle Vie Esthetics, back to top">
+          <span className="block font-display text-[22px] font-semibold tracking-[0.22em] text-ink sm:text-2xl">
+            BELLE VIE
           </span>
-          <span className="leading-none">
-            <span className="block font-display text-[22px] font-semibold tracking-tight text-espresso">
-              Belle Vie
-            </span>
-            <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-text">
-              Esthetics
-            </span>
+          <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.3em] text-bronze">
+            Esthetics · Natick, MA
           </span>
         </a>
 
-        <nav
-          className="hidden items-center gap-7 text-[13px] font-medium tracking-wide text-ink/80 lg:flex"
-          aria-label="Sections"
-        >
-          <a href="#treatments" className="transition-colors duration-200 hover:text-gold-text">
-            Treatments
-          </a>
-          <a href="#finder" className="transition-colors duration-200 hover:text-gold-text">
-            Find Yours
-          </a>
-          <a href="#about" className="transition-colors duration-200 hover:text-gold-text">
-            About
-          </a>
-          <a href="#reviews" className="transition-colors duration-200 hover:text-gold-text">
-            Reviews
-          </a>
-          <a href="#visit" className="transition-colors duration-200 hover:text-gold-text">
-            Visit
-          </a>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-[13px] font-medium tracking-wide text-ink/80 transition-colors duration-200 ease-out hover:text-bronze-deep"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <a
-            href="tel:+15083301303"
-            aria-label="Call Belle Vie Esthetics"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 text-espresso transition-transform duration-200 active:scale-95"
-          >
-            <Phone className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          </a>
-          <a
-            href="sms:+15083301303"
-            aria-label="Text Belle Vie Esthetics"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 text-espresso transition-transform duration-200 active:scale-95"
-          >
-            <MessageSquare className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          </a>
+        <div className="flex items-center gap-3">
           <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 items-center whitespace-nowrap rounded-full bg-espresso px-3.5 text-[13px] font-semibold tracking-wide text-ivory transition-transform duration-200 active:scale-95 sm:px-5 sm:text-sm"
+            className="hover-lift inline-flex min-h-11 items-center bg-ink px-4 text-[13px] font-semibold tracking-wide text-travertine transition-colors duration-200 ease-out hover:bg-bronze-deep active:scale-[0.97] sm:px-5"
           >
+            <span className="hidden sm:inline">Book Free Consultation</span>
             <span className="sm:hidden">Book</span>
-            <span className="hidden sm:inline">Book Now</span>
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-hairline text-ink lg:hidden"
+          >
+            <Menu size={20} strokeWidth={1.5} />
+          </button>
         </div>
       </div>
+
+      {open && (
+        <div className="fixed inset-0 z-[60] flex flex-col bg-travertine lg:hidden">
+          <div className="flex h-16 items-center justify-between border-b border-hairline px-5">
+            <span className="font-display text-[22px] font-semibold tracking-[0.22em] text-ink">
+              BELLE VIE
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center border border-hairline text-ink"
+            >
+              <X size={20} strokeWidth={1.5} />
+            </button>
+          </div>
+          <nav className="flex flex-1 flex-col justify-center gap-2 px-6" aria-label="Mobile">
+            {NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-hairline py-5 font-display text-4xl font-medium text-ink"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="px-6 pb-10">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-14 w-full items-center justify-center bg-ink text-sm font-semibold tracking-wide text-travertine active:scale-[0.98]"
+            >
+              Book Free Consultation ($0)
+            </a>
+            <a
+              href={PHONE_HREF}
+              className="mt-4 block text-center text-sm font-medium text-muted"
+            >
+              {PHONE_DISPLAY}
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

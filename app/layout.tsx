@@ -1,30 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Belle Vie Esthetics | Facials, Lymphatic Drainage & IPL in Natick, MA",
+  title: "Belle Vie Esthetics | Refined Skin Care in Natick, MA",
   description:
-    "Personalized Brazilian esthetics care in Natick, MA by Andreia Miranda and Christiane Bertelli. Signature facials, HydroFacial, dermaplaning, lymphatic drainage, IPL hair removal, and body contouring. BBB A Rated, 5.0 stars with 112 reviews. Complimentary consultations. Call or text (508) 330-1303.",
+    "Personalized Brazilian esthetics in Natick, MA. Facials, lymphatic drainage, IPL hair removal and body care by Andreia Miranda and Christiane Bertelli. Complimentary consultations.",
+  icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Belle Vie Esthetics | Skin Care, the Parisian Way in Natick, MA",
+    title: "Belle Vie Esthetics | Refined Skin Care in Natick, MA",
     description:
-      "Personalized Brazilian esthetics care in Natick, MA. Facials, lymphatic drainage, IPL, and body care. BBB A Rated, 5.0 stars, 112 reviews. Free consultations.",
+      "Personalized Brazilian esthetics in Natick, MA. Facials, lymphatic drainage, IPL hair removal and body care. Complimentary consultations.",
     type: "website",
   },
 };
@@ -33,15 +34,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF7F1",
+  themeColor: "#f6f3ee",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body className="bg-ivory text-ink font-sans antialiased overflow-x-hidden">
-        {children}
-      </body>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

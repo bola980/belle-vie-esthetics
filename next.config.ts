@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* Static export so the Vercel project can deploy the repo with a
-     buildCommand + outputDirectory, matching the ivans-collision and
-     color-matters-painting pattern. */
+  /* Static export: the linked Vercel project builds with
+     `npm run build` and serves the `out` directory. */
   output: "export",
   images: {
     unoptimized: true,
